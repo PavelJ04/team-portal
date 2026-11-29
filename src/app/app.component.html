@@ -1,3 +1,14 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  @if (!auth.ready()) {
+    <ion-content class="ion-padding">
+      <div class="state-message">
+        <ion-spinner aria-hidden="true"></ion-spinner>
+        <p role="status">Ověřuji přihlášení…</p>
+      </div>
+    </ion-content>
+  } @else if (auth.user()) {
+    <ion-router-outlet></ion-router-outlet>
+  } @else {
+    <app-login></app-login>
+  }
 </ion-app>

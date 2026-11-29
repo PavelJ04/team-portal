@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ registering() ? 'Registrace' : 'Přihlášení' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login">
+    <h1>Týmový portál</h1>
+    <p class="lead">Tréninky, zápasy a docházka celého týmu na jednom místě.</p>
+
+    @if (configMissing) {
+      <p class="warning" role="alert">
+        Chybí konfigurace Firebase. Doplňte ji do souboru src/environments/environment.ts.
+      </p>
+    }
+
+    <form #form="ngForm" (ngSubmit)="submit(form)">
+      @if (registering()) {
+        <ion-input
+          label="Jméno a příjmení"
+          labelPlacement="stacked"
+          type="text"
+          autocomplete="name"
+          name="name"
+          [(ngModel)]="name"
+          [disabled]="busy()"
+          required
+        ></ion-input>
+      }
+
+      <ion-input
+        label="E-mail"
+        labelPlacement="stacked"
+        type="email"
+        autocomplete="email"
+        name="email"
+        [(ngModel)]="email"
+        [disabled]="busy()"
+        required
+        email
+      ></ion-input>
+
+      <ion-input
+        label="Heslo"
+        labelPlacement="stacked"
+        type="password"
+        [autocomplete]="registering() ? 'new-password' : 'current-password'"
+        name="password"
+        [(ngModel)]="password"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      @if (registering()) {
+        <ion-checkbox name="coach" labelPlacement="end" [(ngModel)]="coach" [disabled]="busy()">
+          Jsem trenér (mohu zakládat akce)
+        </ion-checkbox>
+      }
+
+      @if (errorMessage()) {
+        <p class="error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <ion-button type="submit" expand="block" [disabled]="form.invalid || busy()">
+        {{ registering() ? 'Vytvořit účet' : 'Přihlásit se' }}
+      </ion-button>
+
+      <ion-button
+        type="button"
+        expand="block"
+        fill="clear"
+        [disabled]="busy()"
+        (click)="toggleMode()"
+      >
+        {{ registering() ? 'Už mám účet' : 'Chci vytvořit účet' }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>
