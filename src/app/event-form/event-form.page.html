@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="backHref" text="Zpět"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ eventId === null ? 'Nová akce' : 'Úprava akce' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (playerService.initialized() && !playerService.isCoach()) {
+    <p class="state-message">Zakládat a upravovat akce smí jen trenér.</p>
+  } @else if (notFound()) {
+    <p class="state-message">Akce nebyla nalezena.</p>
+  } @else if (!ready()) {
+    <div class="state-message">
+      <ion-spinner aria-hidden="true"></ion-spinner>
+      <p role="status">Načítám akci…</p>
+    </div>
+  } @else {
+    <form #form="ngForm" (ngSubmit)="submit(form)">
+      <ion-select
+        label="Typ akce"
+        labelPlacement="stacked"
+        interface="popover"
+        name="type"
+        [(ngModel)]="type"
+        [disabled]="busy()"
+      >
+        @for (option of types; track option.value) {
+          <ion-select-option [value]="option.value">{{ option.label }}</ion-select-option>
+        }
+      </ion-select>
+
+      <ion-input
+        label="Název"
+        labelPlacement="stacked"
+        placeholder="Například Trénink nebo Zápas s FC Zlín"
+        type="text"
+        name="title"
+        [maxlength]="60"
+        [(ngModel)]="title"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Datum a čas"
+        labelPlacement="stacked"
+        type="datetime-local"
+        name="startsAt"
+        [(ngModel)]="startsAtLocal"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Místo konání"
+        labelPlacement="stacked"
+        placeholder="Například Sportovní hala Zelené"
+        type="text"
+        name="place"
+        [maxlength]="80"
+        [(ngModel)]="place"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Město (pro předpověď počasí)"
+        labelPlacement="stacked"
+        placeholder="Například Zlín"
+        type="text"
+        name="city"
+        [maxlength]="40"
+        [(ngModel)]="city"
+        [disabled]="busy()"
+      ></ion-input>
+
+      <ion-textarea
+        label="Poznámka"
+        labelPlacement="stacked"
+        placeholder="Co si vzít s sebou, sraz, doprava…"
+        name="note"
+        [maxlength]="300"
+        [autoGrow]="true"
+        [(ngModel)]="note"
+        [disabled]="busy()"
+      ></ion-textarea>
+
+      @if (errorMessage()) {
+        <p class="error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <ion-button type="submit" expand="block" [disabled]="busy()">
+        {{ eventId === null ? 'Vytvořit akci' : 'Uložit změny' }}
+      </ion-button>
+    </form>
+  }
+</ion-content>

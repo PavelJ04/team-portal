@@ -1,0 +1,10 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+ion-button {
+  flex: 1 1 auto;
+  margin: 0;
+}

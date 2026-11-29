@@ -1,0 +1,15 @@
+<div class="buttons" role="group" aria-label="Moje účast">
+  @for (option of options; track option.value) {
+    <ion-button
+      size="small"
+      [color]="option.color"
+      [fill]="status() === option.value ? 'solid' : 'outline'"
+      [attr.aria-pressed]="status() === option.value"
+      [disabled]="disabled()"
+      (click)="select(option.value)"
+    >
+      <ion-icon slot="start" aria-hidden="true" [name]="option.icon"></ion-icon>
+      {{ option.label }}
+    </ion-button>
+  }
+</div>
