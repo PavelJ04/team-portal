@@ -1,0 +1,113 @@
+.overview {
+  max-width: 48rem;
+  margin: 0 auto;
+  // Místo pro plovoucí tlačítko, aby nezakrývalo poslední příspěvek.
+  padding-bottom: 5rem;
+}
+
+h1 {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+
+  ion-card {
+    margin: 0;
+  }
+}
+
+.status {
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+.danger {
+  color: var(--ion-color-danger);
+}
+
+.success {
+  color: var(--ion-color-success);
+}
+
+.state-message {
+  margin: 1.5rem auto;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.text {
+  margin-bottom: 0.75rem;
+  white-space: pre-line;
+}
+
+.poll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.poll-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--ion-color-step-250, #c8c8c8);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ion-text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &.selected {
+    border-color: var(--ion-color-primary);
+    font-weight: 600;
+  }
+
+  .bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: rgba(var(--ion-color-primary-rgb), 0.15);
+    transition: width 0.3s ease;
+  }
+
+  .label,
+  .count {
+    position: relative;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  ion-icon {
+    color: var(--ion-color-primary);
+  }
+
+  .count {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+}
+
+.poll-total {
+  margin-top: 0.25rem;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}

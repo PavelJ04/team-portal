@@ -1,0 +1,43 @@
+form {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+ion-segment {
+  margin-bottom: 1rem;
+}
+
+ion-input,
+ion-textarea {
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.option-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+
+  ion-input {
+    flex: 1;
+  }
+}
+
+.submit {
+  margin-top: 1rem;
+}
+
+.error {
+  color: var(--ion-color-danger);
+}
+
+.state-message {
+  margin: 2rem auto;
+  color: var(--ion-color-medium);
+  text-align: center;
+}

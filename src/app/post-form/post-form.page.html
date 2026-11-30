@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/overview" text="Zpět"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nový příspěvek</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (playerService.initialized() && !playerService.isCoach()) {
+    <p class="state-message">Přidávat příspěvky na nástěnku smí jen trenér.</p>
+  } @else {
+    <form #form="ngForm" (ngSubmit)="submit(form)">
+      <ion-segment [value]="type()" (ionChange)="onTypeChange($event)">
+        <ion-segment-button value="announcement">
+          <ion-label>Oznámení</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="poll">
+          <ion-label>Anketa</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-input
+        label="Nadpis"
+        labelPlacement="stacked"
+        [placeholder]="
+          type() === 'poll'
+            ? 'Například Kdy uděláme týmovou akci?'
+            : 'Například Změna času tréninku'
+        "
+        type="text"
+        name="title"
+        [maxlength]="80"
+        [(ngModel)]="title"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-textarea
+        [label]="type() === 'poll' ? 'Popis (nepovinný)' : 'Text oznámení'"
+        labelPlacement="stacked"
+        name="text"
+        [maxlength]="1000"
+        [autoGrow]="true"
+        [(ngModel)]="text"
+        [disabled]="busy()"
+      ></ion-textarea>
+
+      @if (type() === 'poll') {
+        <h2>Možnosti</h2>
+        @for (option of options(); track $index) {
+          <div class="option-row">
+            <ion-input
+              [label]="'Možnost ' + ($index + 1)"
+              labelPlacement="stacked"
+              type="text"
+              [maxlength]="60"
+              [value]="option"
+              [disabled]="busy()"
+              (ionInput)="updateOption($index, $event.detail.value)"
+            ></ion-input>
+            @if (options().length > minOptions) {
+              <ion-button
+                fill="clear"
+                color="medium"
+                [attr.aria-label]="'Odebrat možnost ' + ($index + 1)"
+                (click)="removeOption($index)"
+              >
+                <ion-icon
+                  slot="icon-only"
+                  name="close-circle-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+              </ion-button>
+            }
+          </div>
+        }
+        @if (options().length < maxOptions) {
+          <ion-button fill="clear" size="small" (click)="addOption()">
+            <ion-icon slot="start" name="add-circle-outline" aria-hidden="true"></ion-icon>
+            Přidat možnost
+          </ion-button>
+        }
+      }
+      @if (errorMessage()) {
+        <p class="error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="busy()">
+        Zveřejnit
+      </ion-button>
+    </form>
+  }
+</ion-content>
