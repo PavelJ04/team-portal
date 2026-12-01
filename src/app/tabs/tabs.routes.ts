@@ -1,5 +1,4 @@
-import type { Routes } from '@angular/router';
-
+import { Routes } from '@angular/router';
 import { TabsPage } from './tabs.page';
 
 export const routes: Routes = [
@@ -8,27 +7,63 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'overview',
+        loadComponent: () => import('../overview/overview.page').then((m) => m.OverviewPage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'overview/new-post',
+        loadComponent: () => import('../post-form/post-form.page').then((m) => m.PostFormPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'events',
+        loadComponent: () => import('../events/events.page').then((m) => m.EventsPage),
+      },
+      {
+        // Musí být před 'events/:id', jinak by se 'new' bralo jako ID akce.
+        path: 'events/new',
+        loadComponent: () => import('../event-form/event-form.page').then((m) => m.EventFormPage),
+      },
+      {
+        path: 'events/:id',
+        loadComponent: () =>
+          import('../event-detail/event-detail.page').then((m) => m.EventDetailPage),
+      },
+      {
+        path: 'events/:id/edit',
+        loadComponent: () => import('../event-form/event-form.page').then((m) => m.EventFormPage),
+      },
+      {
+        path: 'payments',
+        loadComponent: () => import('../payments/payments.page').then((m) => m.PaymentsPage),
+      },
+      {
+        path: 'payments/new',
+        loadComponent: () =>
+          import('../payment-form/payment-form.page').then((m) => m.PaymentFormPage),
+      },
+      {
+        path: 'payments/:id',
+        loadComponent: () =>
+          import('../payment-detail/payment-detail.page').then((m) => m.PaymentDetailPage),
+      },
+      {
+        path: 'team',
+        loadComponent: () => import('../team/team.page').then((m) => m.TeamPage),
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('../profile/profile.page').then((m) => m.ProfilePage),
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/overview',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/overview',
     pathMatch: 'full',
   },
 ];
