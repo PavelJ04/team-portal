@@ -1,0 +1,36 @@
+.payments {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-bottom: 5rem;
+}
+
+.state-message {
+  margin: 2rem auto;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.summary {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--ion-color-light);
+  color: var(--ion-color-light-contrast);
+  text-align: center;
+
+  p {
+    margin: 0 0 0.25rem;
+  }
+
+  strong {
+    font-size: 1.6rem;
+  }
+}
+
+.danger {
+  color: var(--ion-color-danger);
+}
+
+.success {
+  color: var(--ion-color-success);
+}

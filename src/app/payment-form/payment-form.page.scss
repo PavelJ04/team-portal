@@ -1,0 +1,23 @@
+form {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+ion-input,
+ion-textarea {
+  margin-bottom: 0.5rem;
+}
+
+.submit {
+  margin-top: 1rem;
+}
+
+.error {
+  color: var(--ion-color-danger);
+}
+
+.state-message {
+  margin: 2rem auto;
+  color: var(--ion-color-medium);
+  text-align: center;
+}

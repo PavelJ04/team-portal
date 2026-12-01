@@ -1,0 +1,90 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/payments" text="Zpět"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nová platba</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (playerService.initialized() && !playerService.isCoach()) {
+    <p class="state-message">Vypisovat platby smí jen trenér.</p>
+  } @else {
+    <form #form="ngForm" (ngSubmit)="submit(form)">
+      <ion-input
+        label="Název"
+        labelPlacement="stacked"
+        placeholder="Například Členský příspěvek 2026"
+        type="text"
+        name="title"
+        [maxlength]="60"
+        [(ngModel)]="title"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Částka (Kč)"
+        labelPlacement="stacked"
+        type="number"
+        inputmode="decimal"
+        min="1"
+        name="amount"
+        [(ngModel)]="amount"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Splatnost"
+        labelPlacement="stacked"
+        type="date"
+        name="dueDate"
+        [(ngModel)]="dueDate"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Číslo účtu týmu"
+        labelPlacement="stacked"
+        placeholder="123456789/0800 nebo CZ65 0800 …"
+        type="text"
+        name="account"
+        [(ngModel)]="account"
+        [disabled]="busy()"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Variabilní symbol (nepovinný)"
+        labelPlacement="stacked"
+        type="text"
+        inputmode="numeric"
+        name="variableSymbol"
+        [maxlength]="10"
+        [(ngModel)]="variableSymbol"
+        [disabled]="busy()"
+      ></ion-input>
+
+      <ion-textarea
+        label="Poznámka (nepovinná)"
+        labelPlacement="stacked"
+        name="note"
+        [maxlength]="300"
+        [autoGrow]="true"
+        [(ngModel)]="note"
+        [disabled]="busy()"
+      ></ion-textarea>
+
+      @if (errorMessage()) {
+        <p class="error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="busy()">
+        Vypsat platbu
+      </ion-button>
+    </form>
+  }
+</ion-content>

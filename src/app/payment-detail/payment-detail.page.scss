@@ -1,0 +1,77 @@
+.detail {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.state-message {
+  margin: 2rem auto;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+h1 {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+}
+
+h2 {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.amount {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.info {
+  margin: 1rem 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--ion-color-light-shade);
+  }
+
+  dt {
+    color: var(--ion-color-medium);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+.note {
+  white-space: pre-line;
+}
+
+.qr {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  // QR kód musí mít bílé pozadí i v tmavém režimu, jinak ho banka nepřečte.
+  background: #ffffff;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.hint {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}
+
+.remove {
+  margin-top: 1.5rem;
+}

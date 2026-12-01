@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Platby</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="payments">
+    @if (paymentService.errorMessage()) {
+      <p class="state-message" role="alert">{{ paymentService.errorMessage() }}</p>
+    }
+    @if (!paymentService.initialized() || !playerService.initialized()) {
+      <div class="state-message">
+        <ion-spinner aria-hidden="true"></ion-spinner>
+        <p role="status">Načítám platby…</p>
+      </div>
+    } @else if (playerService.isCoach()) {
+      <ion-list>
+        @for (payment of paymentService.payments(); track payment.id) {
+          <ion-item button [routerLink]="['/tabs/payments', payment.id]">
+            <ion-label>
+              <h2>{{ payment.title }}</h2>
+              <p>
+                {{ formatAmount(payment.amount) }} · splatnost {{ formatDueDate(payment.dueDate) }}
+              </p>
+            </ion-label>
+            <ion-note slot="end">
+              Zaplatilo {{ paymentService.paidCount(payment) }}/{{ paymentService.payers().length }}
+            </ion-note>
+          </ion-item>
+        } @empty {
+          <p class="state-message">
+            Zatím jste nevypsal/a žádnou platbu. Novou přidáte tlačítkem plus.
+          </p>
+        }
+      </ion-list>
+    } @else {
+      <div class="summary">
+        @if (paymentService.myDebt() > 0) {
+          <p>K zaplacení celkem</p>
+          <strong class="danger">{{ formatAmount(paymentService.myDebt()) }}</strong>
+        } @else {
+          <strong class="success">Vše máš zaplaceno</strong>
+        }
+      </div>
+
+      <ion-list>
+        @for (item of paymentService.mine(); track item.payment.id) {
+          <ion-item button [routerLink]="['/tabs/payments', item.payment.id]">
+            <ion-label>
+              <h2>{{ item.payment.title }}</h2>
+              <p>
+                {{ formatAmount(item.payment.amount) }} · splatnost
+                {{ formatDueDate(item.payment.dueDate) }}
+              </p>
+            </ion-label>
+            <ion-badge slot="end" [color]="statusColors[item.status]">
+              {{ statusLabels[item.status] }}
+            </ion-badge>
+          </ion-item>
+        } @empty {
+          <p class="state-message">Trenér zatím nevypsal žádnou platbu.</p>
+        }
+      </ion-list>
+    }
+  </div>
+
+  @if (playerService.isCoach()) {
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+      <ion-fab-button aria-label="Vypsat platbu" routerLink="/tabs/payments/new">
+        <ion-icon aria-hidden="true" name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>
