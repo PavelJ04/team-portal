@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Tým</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (playerService.errorMessage()) {
+    <p class="state-message" role="alert">{{ playerService.errorMessage() }}</p>
+  }
+  @if (!playerService.initialized()) {
+    <div class="state-message">
+      <ion-spinner aria-hidden="true"></ion-spinner>
+      <p role="status">Načítám soupisku…</p>
+    </div>
+  } @else if (members().length === 0) {
+    <p class="state-message">Soupiska je zatím prázdná.</p>
+  } @else {
+    <p class="count">Členů týmu: {{ members().length }}</p>
+
+    <ion-list>
+      @for (member of members(); track member.player.uid) {
+        <ion-item>
+          <app-player-avatar
+            slot="start"
+            [name]="member.player.name"
+            [photo]="member.player.photo"
+            [size]="44"
+          ></app-player-avatar>
+          <ion-label>
+            <h2>
+              {{ member.player.name }}
+              @if (member.player.number !== null) {
+                <span class="number">#{{ member.player.number }}</span>
+              }
+            </h2>
+            <p>
+              {{ roleLabels[member.player.role] }}
+              @if (member.player.position) {
+                · {{ member.player.position }}
+              }
+            </p>
+          </ion-label>
+          @if (pastCount() > 0) {
+            <ion-note slot="end">Účast {{ member.attended }}/{{ pastCount() }}</ion-note>
+          }
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

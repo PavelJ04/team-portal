@@ -1,0 +1,9 @@
+<ion-avatar [style.width.px]="size()" [style.height.px]="size()">
+  @if (photo(); as src) {
+    <img [src]="src" [alt]="'Fotka: ' + name()" />
+  } @else {
+    <span class="initials" [style.font-size.px]="size() * 0.4" aria-hidden="true">
+      {{ initials() }}
+    </span>
+  }
+</ion-avatar>

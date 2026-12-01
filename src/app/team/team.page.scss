@@ -1,0 +1,25 @@
+ion-list,
+.count,
+.state-message {
+  max-width: 40rem;
+  margin: 1rem auto;
+}
+
+.state-message {
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.count {
+  font-weight: 600;
+}
+
+.number {
+  margin-left: 0.25rem;
+  color: var(--ion-color-medium);
+  font-weight: 600;
+}
+
+app-player-avatar {
+  margin-right: 0.75rem;
+}
