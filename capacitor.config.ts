@@ -1,9 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'team-portal-repo',
-  webDir: 'www'
+  appId: 'cz.utb.fai.ap5pm.teamportal',
+  appName: 'Týmový portál',
+  webDir: 'www',
 };
 
 export default config;
