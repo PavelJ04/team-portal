@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isCoach() {
+      return signedIn()
+        && get(/databases/$(database)/documents/players/$(request.auth.uid)).data.role == 'coach';
+    }
+
+    // Změnil uživatel v mapě `field` jen svůj vlastní klíč a nic jiného v dokumentu?
+    function onlyOwnKeyChanged(field) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([field])
+        && request.resource.data[field].diff(resource.data[field]).affectedKeys()
+             .hasOnly([request.auth.uid]);
+    }
+
+    // Profilová fotka je volitelná a musí být malá (zmenšený JPEG v data URL).
+    function validPhoto() {
+      return !('photo' in request.resource.data)
+        || request.resource.data.photo == null
+        || (request.resource.data.photo is string && request.resource.data.photo.size() < 300000);
+    }
+
+    // Soupiska: čte ji celý tým, každý zapisuje jen vlastní profil.
+    match /players/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    && request.resource.data.role in ['player', 'coach']
+                    && validPhoto();
+      // Roli po založení profilu už nelze změnit.
+      allow update: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    && request.resource.data.role == resource.data.role
+                    && validPhoto();
+    }
+
+    // Akce: čte je celý tým, zakládá a maže je trenér.
+    match /events/{eventId} {
+      allow read: if signedIn();
+      allow create, delete: if isCoach();
+      // Trenér smí upravit cokoli. Hráč smí změnit jen vlastní odpověď v mapě `responses`.
+      allow update: if isCoach() || (signedIn() && onlyOwnKeyChanged('responses'));
+    }
+
+    // Nástěnka: oznámení a ankety přidává trenér, hlasovat smí každý člen týmu.
+    match /posts/{postId} {
+      allow read: if signedIn();
+      allow create, delete: if isCoach();
+      allow update: if isCoach()
+                    || (signedIn()
+                        && onlyOwnKeyChanged('votes')
+                        && request.resource.data.votes[request.auth.uid] is int
+                        && request.resource.data.votes[request.auth.uid] >= 0
+                        && request.resource.data.votes[request.auth.uid] < resource.data.options.size());
+    }
+
+    // Platby: vidí je celý tým, vypisuje je a zaplacení potvrzuje pouze trenér.
+    match /payments/{paymentId} {
+      allow read: if signedIn();
+      allow write: if isCoach();
+    }
+  }
+}
