@@ -14,10 +14,20 @@ ion-list,
   font-weight: 600;
 }
 
+ion-list {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+}
+
+// Číslo dresu v úzkém písmu jako na zádech dresu.
 .number {
-  margin-left: 0.25rem;
-  color: var(--ion-color-medium);
-  font-weight: 600;
+  margin-left: 0.35rem;
+  color: var(--ion-color-primary);
+  font-family: var(--tp-display);
+  font-size: 1.15em;
+  font-weight: 700;
 }
 
 app-player-avatar {

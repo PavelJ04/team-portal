@@ -11,8 +11,7 @@
 
   h1 {
     margin: 0;
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 2rem;
   }
 }
 
@@ -48,9 +47,9 @@
 
 .hint {
   padding: 0.75rem;
-  border-radius: 0.5rem;
-  background: var(--ion-color-light);
-  color: var(--ion-color-light-contrast);
+  border: 1px solid var(--tp-line);
+  border-radius: 12px;
+  background: var(--tp-surface);
 }
 
 h2 {
@@ -72,7 +71,7 @@ ion-select {
     justify-content: space-between;
     gap: 1rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid var(--ion-color-light-shade);
+    border-bottom: 1px solid var(--tp-line);
   }
 
   dt {

@@ -12,19 +12,32 @@
 
 .summary {
   margin-bottom: 1rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  background: var(--ion-color-light);
-  color: var(--ion-color-light-contrast);
+  padding: 1.25rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
   text-align: center;
 
   p {
     margin: 0 0 0.25rem;
+    color: var(--tp-muted);
   }
 
   strong {
-    font-size: 1.6rem;
+    display: block;
+    font-family: var(--tp-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
+}
+
+ion-list {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
 }
 
 .danger {

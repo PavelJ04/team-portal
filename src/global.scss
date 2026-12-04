@@ -35,3 +35,243 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.class.css';
+
+/* ----------------------------------------------------------------------------
+ * Týmový portál – společný vzhled
+ * Barvy a písma jsou v theme/variables.scss.
+ * ------------------------------------------------------------------------- */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+ion-card-title,
+ion-list-header {
+  font-family: var(--tp-display);
+  letter-spacing: 0.005em;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+h2,
+h3 {
+  font-weight: 700;
+}
+
+// Nadpisy v položkách seznamu zůstávají v textovém písmu.
+ion-label h2,
+ion-label h3 {
+  font-family: var(--ion-font-family);
+  font-weight: 600;
+}
+
+ion-note,
+ion-badge,
+.amount,
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horní lišta */
+
+ion-header.header-md {
+  box-shadow: none;
+}
+
+ion-toolbar {
+  --border-width: 0;
+  --min-height: 60px;
+}
+
+ion-title {
+  font-family: var(--tp-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+/* Karty: plochá plocha s jemnou linkou místo stínu */
+
+ion-card {
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  box-shadow: none;
+}
+
+ion-card-header {
+  padding-bottom: 8px;
+}
+
+ion-card-subtitle {
+  color: var(--tp-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+ion-card-title {
+  color: var(--ion-text-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+// Klikací karta se při stisku lehce zmáčkne.
+ion-card[button] {
+  transition: transform 0.18s var(--tp-ease);
+
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Tlačítka */
+
+ion-button {
+  --border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: transform 0.12s var(--tp-ease);
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+ion-fab-button {
+  --background: var(--ion-color-secondary);
+  --background-activated: var(--ion-color-secondary-shade);
+  --background-hover: var(--ion-color-secondary-tint);
+  --color: var(--ion-color-secondary-contrast);
+  --border-radius: 18px;
+  --box-shadow: 0 8px 20px rgba(var(--ion-color-primary-rgb), 0.28);
+}
+
+/* Přepínač Nadcházející / Proběhlé */
+
+ion-segment-button {
+  --color: var(--tp-muted);
+  --color-checked: var(--ion-text-color);
+  --indicator-color: var(--ion-color-secondary);
+  --indicator-height: 3px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Seznamy a štítky */
+
+ion-list.list-md,
+ion-list.list-ios {
+  background: transparent;
+}
+
+ion-list-header {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+ion-badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Spodní navigace: světle modrá linka nad aktivní záložkou */
+
+ion-tab-bar {
+  --border: 1px solid var(--tp-line);
+  height: 64px;
+}
+
+ion-tab-button {
+  --color: var(--tp-muted);
+  --color-selected: var(--ion-color-primary);
+  position: relative;
+  letter-spacing: 0;
+  text-transform: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 32px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--ion-color-secondary);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.3s var(--tp-ease);
+  }
+
+  ion-label {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  &.tab-selected {
+    &::before {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    ion-icon {
+      animation: tp-pop 0.35s var(--tp-ease);
+    }
+  }
+}
+
+/* Pohyb */
+
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tp-pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Plynulý přechod barev při přepnutí denního a nočního režimu (třídu přidá ThemeToggleComponent).
+html.tp-theme-switching,
+html.tp-theme-switching * {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease !important;
+}

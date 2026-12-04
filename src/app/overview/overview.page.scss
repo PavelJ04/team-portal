@@ -6,16 +6,17 @@
 }
 
 h1 {
-  margin-top: 0.5rem;
-  font-weight: 700;
+  margin: 0.25rem 0 1rem;
+  font-size: 2.75rem;
+  animation: tp-rise 0.5s var(--tp-ease) both;
 }
 
 h2 {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.2rem;
-  font-weight: 700;
+  margin: 2rem 0 0.5rem;
+  font-size: 1.6rem;
 }
 
+// Dlaždice jako výsledková tabule: velká úzká čísla, při otevření postupně najedou.
 .widgets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
@@ -23,6 +24,44 @@ h2 {
 
   ion-card {
     margin: 0;
+    animation: tp-rise 0.55s var(--tp-ease) both;
+
+    &:nth-child(1) {
+      animation-delay: 0.08s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+  }
+
+  ion-card-title {
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  // Nejbližší akce je hlavní dlaždice v barvě loga.
+  ion-card:first-child {
+    --background: var(--tp-hero);
+    --color: #ffffff;
+    border-color: transparent;
+
+    ion-card-subtitle {
+      color: var(--ion-color-secondary);
+    }
+
+    ion-card-title {
+      color: #ffffff;
+      font-size: 2rem;
+    }
+
+    ion-card-content {
+      color: rgba(255, 255, 255, 0.85);
+    }
   }
 }
 
@@ -65,13 +104,15 @@ h2 {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   overflow: hidden;
-  border: 1px solid var(--ion-color-step-250, #c8c8c8);
-  border-radius: 0.5rem;
+  border: 1px solid var(--tp-line);
+  border-radius: 12px;
   background: transparent;
   color: var(--ion-text-color);
   font: inherit;
   text-align: left;
   cursor: pointer;
+
+  transition: border-color 0.2s ease;
 
   &.selected {
     border-color: var(--ion-color-primary);
@@ -81,8 +122,8 @@ h2 {
   .bar {
     position: absolute;
     inset: 0 auto 0 0;
-    background: rgba(var(--ion-color-primary-rgb), 0.15);
-    transition: width 0.3s ease;
+    background: rgba(var(--ion-color-primary-rgb), 0.14);
+    transition: width 0.5s var(--tp-ease);
   }
 
   .label,

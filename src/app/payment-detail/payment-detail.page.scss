@@ -22,8 +22,10 @@ h2 {
 
 .amount {
   margin: 0.25rem 0 0.5rem;
-  font-size: 1.6rem;
+  font-family: var(--tp-display);
+  font-size: 2.6rem;
   font-weight: 700;
+  line-height: 1;
 }
 
 .info {
@@ -34,7 +36,7 @@ h2 {
     justify-content: space-between;
     gap: 1rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid var(--ion-color-light-shade);
+    border-bottom: 1px solid var(--tp-line);
   }
 
   dt {

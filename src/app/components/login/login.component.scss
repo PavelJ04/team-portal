@@ -3,13 +3,28 @@
   margin: 0 auto;
 }
 
-h1 {
-  margin-top: 1.5rem;
-  font-weight: 700;
+// Logo týmu na tmavě modrém štítu, při otevření plynule najede.
+.brand {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0 1.25rem;
+  padding: 1.5rem 1rem;
+  border-radius: var(--tp-radius);
+  background: #0a2540;
+  animation: tp-rise 0.6s var(--tp-ease) both;
+
+  img {
+    width: min(15rem, 70%);
+    height: auto;
+  }
 }
 
 .lead {
-  color: var(--ion-color-medium);
+  margin-bottom: 2rem;
+  text-align: center;
+  color: var(--tp-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
 }
 
 ion-input {
