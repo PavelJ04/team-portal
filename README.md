@@ -144,8 +144,8 @@ Jednotkové testy pokrývají výpočty docházky, převod data a času, výsled
 
 | Člen týmu | Práce |
 | --- | --- |
-| Pavel Jurák | _doplnit_ |
-| _jméno spolužáka_ | _doplnit_ |
+| Pavel Jurák | Konfigurace Firebase (offline režim, nativní přihlášení), knihovny projektu, datové modely a pomocné funkce s jednotkovými testy, služby (nastavení a tmavý režim, upozornění, stav sítě, počasí přes REST API Open-Meteo, Firebase přihlášení, hráči, akce, nástěnka, platby, připomínky, profilová fotka), přihlašovací a registrační obrazovka, obrazovky akcí s potvrzováním účasti a počasím |
+| David Šťastný | Přehled s nástěnkou, oznámeními a anketami, soupiska týmu a profil s fotkou a nastavením, platby s QR kódem a evidencí zaplacení, navigace se záložkami, bezpečnostní pravidla Firestore, ikona, úvodní obrazovka a název aplikace, testy v prohlížeči (Playwright), README |
 
 ## Známá omezení
 
