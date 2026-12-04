@@ -29,12 +29,16 @@ import { PlayerService } from '../services/player.service';
 import { ProfilePhotoService } from '../services/profile-photo.service';
 import { ReminderService } from '../services/reminder.service';
 import { SettingsService } from '../services/settings.service';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-profile',
   templateUrl: 'profile.page.html',
   styleUrls: ['profile.page.scss'],
   imports: [
+    TeamBadgeComponent,
+    ThemeToggleComponent,
     FormsModule,
     IonButton,
     IonContent,

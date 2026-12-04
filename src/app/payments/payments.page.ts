@@ -25,6 +25,8 @@ import {
 } from '../models/payment';
 import { PaymentService } from '../services/payment.service';
 import { PlayerService } from '../services/player.service';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 /** Seznam plateb: hráč vidí své platby a jejich stav, trenér přehled, kolik hráčů zaplatilo. */
 @Component({
@@ -32,6 +34,8 @@ import { PlayerService } from '../services/player.service';
   templateUrl: 'payments.page.html',
   styleUrls: ['payments.page.scss'],
   imports: [
+    TeamBadgeComponent,
+    ThemeToggleComponent,
     IonBadge,
     IonContent,
     IonFab,

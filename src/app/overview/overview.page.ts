@@ -35,6 +35,8 @@ import { NotifyService } from '../services/notify.service';
 import { PaymentService } from '../services/payment.service';
 import { PlayerService } from '../services/player.service';
 import { PostService } from '../services/post.service';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 /** Úvodní přehled ve stylu KIS: nejbližší akce, platby, nevyřízené odpovědi a nástěnka týmu. */
 @Component({
@@ -42,6 +44,8 @@ import { PostService } from '../services/post.service';
   templateUrl: 'overview.page.html',
   styleUrls: ['overview.page.scss'],
   imports: [
+    TeamBadgeComponent,
+    ThemeToggleComponent,
     IonButton,
     IonCard,
     IonCardContent,

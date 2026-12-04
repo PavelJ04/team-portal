@@ -35,6 +35,8 @@ import { EventService } from '../services/event.service';
 import { FirebaseAuthService } from '../services/firebase-auth.service';
 import { NotifyService } from '../services/notify.service';
 import { PlayerService } from '../services/player.service';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 type EventFilter = 'upcoming' | 'past';
 
@@ -43,6 +45,8 @@ type EventFilter = 'upcoming' | 'past';
   templateUrl: 'events.page.html',
   styleUrls: ['events.page.scss'],
   imports: [
+    TeamBadgeComponent,
+    ThemeToggleComponent,
     AttendanceButtonsComponent,
     EventDatePipe,
     IonButton,

@@ -14,6 +14,8 @@ import { PlayerAvatarComponent } from '../components/player-avatar/player-avatar
 import { Player, ROLE_LABELS } from '../models/player';
 import { EventService } from '../services/event.service';
 import { PlayerService } from '../services/player.service';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 interface TeamMember {
   player: Player;
@@ -26,6 +28,8 @@ interface TeamMember {
   templateUrl: 'team.page.html',
   styleUrls: ['team.page.scss'],
   imports: [
+    TeamBadgeComponent,
+    ThemeToggleComponent,
     IonContent,
     IonHeader,
     IonItem,
