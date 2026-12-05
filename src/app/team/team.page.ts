@@ -10,12 +10,14 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+
 import { PlayerAvatarComponent } from '../components/player-avatar/player-avatar.component';
-import { Player, ROLE_LABELS } from '../models/player';
-import { EventService } from '../services/event.service';
-import { PlayerService } from '../services/player.service';
 import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
 import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
+import type { Player } from '../models/player';
+import { ROLE_LABELS } from '../models/player';
+import { EventService } from '../services/event.service';
+import { PlayerService } from '../services/player.service';
 
 interface TeamMember {
   player: Player;

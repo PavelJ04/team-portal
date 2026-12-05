@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { cleanOptions, myVote, pollResults, totalVotes } from './post';
 
 describe('post helpers', () => {
@@ -17,9 +18,7 @@ describe('post helpers', () => {
   });
 
   it('should return zero percent without votes', () => {
-    expect(pollResults({ options: ['Ano', 'Ne'], votes: {} }).map((r) => r.percent)).toEqual([
-      0, 0,
-    ]);
+    expect(pollResults({ options: ['Ano', 'Ne'], votes: {} }).map((r) => r.percent)).toEqual([0, 0]);
   });
 
   it('should find the current user vote', () => {

@@ -11,27 +11,20 @@
     <h1>Ahoj{{ firstName() ? ', ' + firstName() : '' }}!</h1>
 
     <div class="widgets">
-      <ion-card
-        class="widget"
-        button
-        [routerLink]="nextEvent() ? ['/tabs/events', nextEvent()!.id] : '/tabs/events'"
-      >
+      <ion-card class="widget" button [routerLink]="nextEvent() ? ['/tabs/events', nextEvent()!.id] : '/tabs/events'">
         <ion-card-header>
           <ion-card-subtitle>Nejbližší akce</ion-card-subtitle>
           <ion-card-title>{{ nextEvent()?.title ?? 'Nic naplánováno' }}</ion-card-title>
         </ion-card-header>
         <ion-card-content>
           @if (nextEvent(); as event) {
-            <p>{{ formatDate(event.startsAt) }}</p>
-            <p class="status">
-              @if (nextEventStatus(); as status) {
-                Moje odpověď: {{ statusLabels[status] }}
-              } @else {
-                Čeká na tvoji odpověď
-              }
-            </p>
+          <p>{{ formatDate(event.startsAt) }}</p>
+          <p class="status">
+            @if (nextEventStatus(); as status) { Moje odpověď: {{ statusLabels[status] }} } @else { Čeká na tvoji
+            odpověď }
+          </p>
           } @else {
-            <p>Trenér zatím nevypsal žádnou akci.</p>
+          <p>Trenér zatím nevypsal žádnou akci.</p>
           }
         </ion-card-content>
       </ion-card>
@@ -40,20 +33,20 @@
         <ion-card-header>
           <ion-card-subtitle>Platby</ion-card-subtitle>
           @if (playerService.isCoach()) {
-            <ion-card-title>{{ openPayments() }} nezaplaceno</ion-card-title>
+          <ion-card-title>{{ openPayments() }} nezaplaceno</ion-card-title>
           } @else if (myDebt() > 0) {
-            <ion-card-title class="danger">{{ formatAmount(myDebt()) }}</ion-card-title>
+          <ion-card-title class="danger">{{ formatAmount(myDebt()) }}</ion-card-title>
           } @else {
-            <ion-card-title class="success">Vše zaplaceno</ion-card-title>
+          <ion-card-title class="success">Vše zaplaceno</ion-card-title>
           }
         </ion-card-header>
         <ion-card-content>
           @if (playerService.isCoach()) {
-            <p>Plateb hráčů, které ještě nejsou uhrazené.</p>
+          <p>Plateb hráčů, které ještě nejsou uhrazené.</p>
           } @else if (myUnpaidCount() > 0) {
-            <p>Počet plateb k uhrazení: {{ myUnpaidCount() }}</p>
+          <p>Počet plateb k uhrazení: {{ myUnpaidCount() }}</p>
           } @else {
-            <p>Nemáš žádné nezaplacené platby.</p>
+          <p>Nemáš žádné nezaplacené platby.</p>
           }
         </ion-card-content>
       </ion-card>
@@ -72,85 +65,69 @@
     <h2>Nástěnka</h2>
 
     @if (postService.errorMessage()) {
-      <p class="state-message" role="alert">{{ postService.errorMessage() }}</p>
-    }
-    @if (!postService.initialized()) {
-      <div class="state-message">
-        <ion-spinner aria-hidden="true"></ion-spinner>
-        <p role="status">Načítám nástěnku…</p>
-      </div>
-    } @else {
-      @for (post of postService.posts(); track post.id) {
-        <ion-card>
-          <ion-card-header>
-            <ion-card-subtitle>
-              {{ typeLabels[post.type] }} · {{ post.authorName }} · {{ formatDate(post.createdAt) }}
-            </ion-card-subtitle>
-            <ion-card-title>{{ post.title }}</ion-card-title>
-          </ion-card-header>
+    <p class="state-message" role="alert">{{ postService.errorMessage() }}</p>
+    } @if (!postService.initialized()) {
+    <div class="state-message">
+      <ion-spinner aria-hidden="true"></ion-spinner>
+      <p role="status">Načítám nástěnku…</p>
+    </div>
+    } @else { @for (post of postService.posts(); track post.id) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>
+          {{ typeLabels[post.type] }} · {{ post.authorName }} · {{ formatDate(post.createdAt) }}
+        </ion-card-subtitle>
+        <ion-card-title>{{ post.title }}</ion-card-title>
+      </ion-card-header>
 
-          <ion-card-content>
-            @if (post.text) {
-              <p class="text">{{ post.text }}</p>
-            }
-            @if (post.type === 'poll') {
-              <div class="poll" role="group" [attr.aria-label]="'Anketa: ' + post.title">
-                @for (result of results(post); track $index) {
-                  <button
-                    type="button"
-                    class="poll-option"
-                    [class.selected]="myVote(post) === $index"
-                    [attr.aria-pressed]="myVote(post) === $index"
-                    (click)="vote(post, $index)"
-                  >
-                    <span class="bar" [style.width.%]="result.percent" aria-hidden="true"></span>
-                    <span class="label">
-                      @if (myVote(post) === $index) {
-                        <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
-                      }
-                      {{ result.option }}
-                    </span>
-                    <span class="count">{{ result.count }} ({{ result.percent }} %)</span>
-                  </button>
-                }
-                <p class="poll-total">
-                  Hlasů: {{ votes(post) }}
-                  @if (myVote(post) === null) {
-                    · Klepnutím na možnost hlasuješ
-                  } @else {
-                    · Hlas můžeš změnit klepnutím na jinou možnost
-                  }
-                </p>
-              </div>
-            }
-            @if (playerService.isCoach()) {
-              <ion-button fill="clear" color="danger" size="small" (click)="confirmRemove(post)">
-                <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
-                Smazat
-              </ion-button>
-            }
-          </ion-card-content>
-        </ion-card>
-      } @empty {
-        <p class="state-message">
-          @if (playerService.isCoach()) {
-            Nástěnka je prázdná. Oznámení nebo anketu přidáš tlačítkem plus.
-          } @else {
-            Nástěnka je zatím prázdná.
+      <ion-card-content>
+        @if (post.text) {
+        <p class="text">{{ post.text }}</p>
+        } @if (post.type === 'poll') {
+        <div class="poll" role="group" [attr.aria-label]="'Anketa: ' + post.title">
+          @for (result of results(post); track $index) {
+          <button
+            type="button"
+            class="poll-option"
+            [class.selected]="myVote(post) === $index"
+            [attr.aria-pressed]="myVote(post) === $index"
+            (click)="vote(post, $index)"
+          >
+            <span class="bar" [style.width.%]="result.percent" aria-hidden="true"></span>
+            <span class="label">
+              @if (myVote(post) === $index) {
+              <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+              } {{ result.option }}
+            </span>
+            <span class="count">{{ result.count }} ({{ result.percent }} %)</span>
+          </button>
           }
-        </p>
-      }
-    }
+          <p class="poll-total">
+            Hlasů: {{ votes(post) }} @if (myVote(post) === null) { · Klepnutím na možnost hlasuješ } @else { · Hlas
+            můžeš změnit klepnutím na jinou možnost }
+          </p>
+        </div>
+        } @if (playerService.isCoach()) {
+        <ion-button fill="clear" color="danger" size="small" (click)="confirmRemove(post)">
+          <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+          Smazat
+        </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+    } @empty {
+    <p class="state-message">
+      @if (playerService.isCoach()) { Nástěnka je prázdná. Oznámení nebo anketu přidáš tlačítkem plus. } @else {
+      Nástěnka je zatím prázdná. }
+    </p>
+    } }
   </div>
 
   @if (playerService.isCoach()) {
-    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-      <ion-fab-button
-        aria-label="Přidat příspěvek na nástěnku"
-        routerLink="/tabs/overview/new-post"
-      >
-        <ion-icon aria-hidden="true" name="add"></ion-icon>
-      </ion-fab-button>
-    </ion-fab>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button aria-label="Přidat příspěvek na nástěnku" routerLink="/tabs/overview/new-post">
+      <ion-icon aria-hidden="true" name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
   }
 </ion-content>

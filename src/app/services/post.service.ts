@@ -1,16 +1,9 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import {
-  collection,
-  deleteDoc,
-  doc,
-  onSnapshot,
-  orderBy,
-  query,
-  setDoc,
-  updateDoc,
-} from 'firebase/firestore';
+import { collection, deleteDoc, doc, onSnapshot, orderBy, query, setDoc, updateDoc } from 'firebase/firestore';
+
 import { firestore } from '../firebase.client';
-import { Post, PostInput } from '../models/post';
+import type { Post, PostInput } from '../models/post';
+
 import { FirebaseAuthService } from './firebase-auth.service';
 import { PlayerService } from './player.service';
 
@@ -24,13 +17,9 @@ export class PostService {
   private readonly errorState = signal('');
   private readonly owner = signal<string | null>(null);
 
-  readonly initialized = computed(
-    () => this.owner() === this.auth.userId() && this.initializedState(),
-  );
+  readonly initialized = computed(() => this.owner() === this.auth.userId() && this.initializedState());
   readonly posts = computed(() => (this.initialized() ? this.postsState() : []));
-  readonly errorMessage = computed(() =>
-    this.owner() === this.auth.userId() ? this.errorState() : '',
-  );
+  readonly errorMessage = computed(() => (this.owner() === this.auth.userId() ? this.errorState() : ''));
 
   constructor() {
     effect((onCleanup) => {

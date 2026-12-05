@@ -17,10 +17,7 @@ export interface Payment {
   paid: Record<string, { name: string; paidAt: string }>;
 }
 
-export type PaymentInput = Pick<
-  Payment,
-  'title' | 'amount' | 'dueDate' | 'iban' | 'variableSymbol' | 'note'
->;
+export type PaymentInput = Pick<Payment, 'title' | 'amount' | 'dueDate' | 'iban' | 'variableSymbol' | 'note'>;
 
 export type PaymentStatus = 'paid' | 'unpaid' | 'overdue';
 
@@ -37,11 +34,7 @@ export const PAYMENT_STATUS_COLORS: Record<PaymentStatus, string> = {
 };
 
 /** Stav platby pro hráče k zadanému dni (YYYY-MM-DD). */
-export function paymentStatus(
-  payment: Pick<Payment, 'paid' | 'dueDate'>,
-  uid: string,
-  today: string,
-): PaymentStatus {
+export function paymentStatus(payment: Pick<Payment, 'paid' | 'dueDate'>, uid: string, today: string): PaymentStatus {
   if (uid in payment.paid) {
     return 'paid';
   }
@@ -95,10 +88,7 @@ const NUMBER_WEIGHTS = [6, 3, 7, 9, 10, 5, 8, 4, 2, 1];
 /** Kontrola českého čísla účtu (vážený součet číslic musí být dělitelný 11). */
 function isValidCzechAccountPart(value: string, weights: number[]): boolean {
   const digits = value.padStart(weights.length, '0');
-  const sum = [...digits].reduce(
-    (total, digit, index) => total + Number(digit) * weights[index],
-    0,
-  );
+  const sum = [...digits].reduce((total, digit, index) => total + Number(digit) * weights[index], 0);
   return sum % 11 === 0;
 }
 
@@ -120,10 +110,7 @@ export function toIban(input: string): string | null {
   }
 
   const [, prefix = '', number, bank] = match;
-  if (
-    !isValidCzechAccountPart(prefix, PREFIX_WEIGHTS) ||
-    !isValidCzechAccountPart(number, NUMBER_WEIGHTS)
-  ) {
+  if (!isValidCzechAccountPart(prefix, PREFIX_WEIGHTS) || !isValidCzechAccountPart(number, NUMBER_WEIGHTS)) {
     return null;
   }
 

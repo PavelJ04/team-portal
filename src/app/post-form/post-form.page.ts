@@ -18,13 +18,9 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addCircleOutline, closeCircleOutline } from 'ionicons/icons';
-import {
-  MAX_POLL_OPTIONS,
-  MIN_POLL_OPTIONS,
-  PostInput,
-  PostType,
-  cleanOptions,
-} from '../models/post';
+
+import type { PostInput, PostType } from '../models/post';
+import { MAX_POLL_OPTIONS, MIN_POLL_OPTIONS, cleanOptions } from '../models/post';
 import { NotifyService } from '../services/notify.service';
 import { PlayerService } from '../services/player.service';
 import { PostService } from '../services/post.service';
@@ -78,9 +74,7 @@ export class PostFormPage {
   }
 
   updateOption(index: number, value: string | number | null | undefined): void {
-    this.options.update((items) =>
-      items.map((item, itemIndex) => (itemIndex === index ? String(value ?? '') : item)),
-    );
+    this.options.update((items) => items.map((item, itemIndex) => (itemIndex === index ? String(value ?? '') : item)));
   }
 
   addOption(): void {
@@ -127,9 +121,7 @@ export class PostFormPage {
       const { saved } = this.postService.create(input);
       saved.catch((error: unknown) => {
         console.error(error);
-        void this.notify.error(
-          'Příspěvek se nepodařilo uložit. Přidávat příspěvky smí jen trenér.',
-        );
+        void this.notify.error('Příspěvek se nepodařilo uložit. Přidávat příspěvky smí jen trenér.');
       });
 
       await this.notify.success('Příspěvek byl přidán na nástěnku.');

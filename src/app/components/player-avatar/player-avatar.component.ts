@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { IonAvatar } from '@ionic/angular';
+
 import { initials } from '../../models/player';
 
 /** Kulatý avatar hráče: profilová fotka, nebo iniciály, pokud fotka chybí. */

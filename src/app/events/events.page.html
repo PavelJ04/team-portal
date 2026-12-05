@@ -18,65 +18,50 @@
 
 <ion-content [fullscreen]="true">
   @if (eventService.errorMessage()) {
-    <p class="state-message" role="alert">{{ eventService.errorMessage() }}</p>
-  }
-  @if (!eventService.initialized()) {
-    <div class="state-message">
-      <ion-spinner aria-hidden="true"></ion-spinner>
-      <p role="status">Načítám akce…</p>
-    </div>
+  <p class="state-message" role="alert">{{ eventService.errorMessage() }}</p>
+  } @if (!eventService.initialized()) {
+  <div class="state-message">
+    <ion-spinner aria-hidden="true"></ion-spinner>
+    <p role="status">Načítám akce…</p>
+  </div>
   } @else if (visibleEvents().length === 0) {
-    <p class="state-message">
-      @if (filter() === 'past') {
-        Zatím neproběhla žádná akce.
-      } @else if (playerService.isCoach()) {
-        Žádná akce není naplánovaná. Novou přidáte tlačítkem plus.
-      } @else {
-        Žádná akce není naplánovaná. Novou akci vypíše trenér.
-      }
-    </p>
+  <p class="state-message">
+    @if (filter() === 'past') { Zatím neproběhla žádná akce. } @else if (playerService.isCoach()) { Žádná akce není
+    naplánovaná. Novou přidáte tlačítkem plus. } @else { Žádná akce není naplánovaná. Novou akci vypíše trenér. }
+  </p>
   } @else {
-    <div class="event-list">
-      @for (event of visibleEvents(); track event.id) {
-        <ion-card>
-          <ion-card-header>
-            <ion-card-subtitle>
-              {{ typeLabels[event.type] }} · {{ event.startsAt | eventDate }}
-            </ion-card-subtitle>
-            <ion-card-title>{{ event.title }}</ion-card-title>
-          </ion-card-header>
+  <div class="event-list">
+    @for (event of visibleEvents(); track event.id) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle> {{ typeLabels[event.type] }} · {{ event.startsAt | eventDate }} </ion-card-subtitle>
+        <ion-card-title>{{ event.title }}</ion-card-title>
+      </ion-card-header>
 
-          <ion-card-content>
-            <p class="place">
-              <ion-icon aria-hidden="true" name="location-outline"></ion-icon>
-              {{ placeLabel(event) }}
-            </p>
+      <ion-card-content>
+        <p class="place">
+          <ion-icon aria-hidden="true" name="location-outline"></ion-icon>
+          {{ placeLabel(event) }}
+        </p>
 
-            <p class="summary">
-              Přijde {{ summary(event).yes }} · Možná {{ summary(event).maybe }} · Nepřijde
-              {{ summary(event).no }}
-            </p>
+        <p class="summary">
+          Přijde {{ summary(event).yes }} · Možná {{ summary(event).maybe }} · Nepřijde {{ summary(event).no }}
+        </p>
 
-            @if (filter() === 'upcoming') {
-              <app-attendance-buttons
-                [status]="myStatus(event)"
-                (changed)="respond(event, $event)"
-              ></app-attendance-buttons>
-            }
+        @if (filter() === 'upcoming') {
+        <app-attendance-buttons [status]="myStatus(event)" (changed)="respond(event, $event)"></app-attendance-buttons>
+        }
 
-            <ion-button fill="clear" size="small" [routerLink]="['/tabs/events', event.id]">
-              Zobrazit detail
-            </ion-button>
-          </ion-card-content>
-        </ion-card>
-      }
-    </div>
-  }
-  @if (playerService.isCoach()) {
-    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-      <ion-fab-button aria-label="Přidat akci" routerLink="/tabs/events/new">
-        <ion-icon aria-hidden="true" name="add"></ion-icon>
-      </ion-fab-button>
-    </ion-fab>
+        <ion-button fill="clear" size="small" [routerLink]="['/tabs/events', event.id]"> Zobrazit detail </ion-button>
+      </ion-card-content>
+    </ion-card>
+    }
+  </div>
+  } @if (playerService.isCoach()) {
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button aria-label="Přidat akci" routerLink="/tabs/events/new">
+      <ion-icon aria-hidden="true" name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
   }
 </ion-content>

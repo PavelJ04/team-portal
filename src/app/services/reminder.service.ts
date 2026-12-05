@@ -1,7 +1,9 @@
 import { Injectable, effect, inject } from '@angular/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+
 import { reminderId, reminderTime } from '../models/reminder';
 import { formatEventDate, formatPlace } from '../models/team-event';
+
 import { EventService } from './event.service';
 import { FirebaseAuthService } from './firebase-auth.service';
 import { SettingsService } from './settings.service';

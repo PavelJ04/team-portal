@@ -15,13 +15,9 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
-import {
-  EVENT_TYPE_LABELS,
-  EventType,
-  TeamEventInput,
-  fromLocalInputValue,
-  toLocalInputValue,
-} from '../models/team-event';
+
+import type { EventType, TeamEventInput } from '../models/team-event';
+import { EVENT_TYPE_LABELS, fromLocalInputValue, toLocalInputValue } from '../models/team-event';
 import { EventService } from '../services/event.service';
 import { NotifyService } from '../services/notify.service';
 import { PlayerService } from '../services/player.service';
@@ -138,9 +134,7 @@ export class EventFormPage {
         await this.notify.success('Akce byla vytvořena.');
         await this.router.navigateByUrl(`/tabs/events/${id}`, { replaceUrl: true });
       } else {
-        this.eventService
-          .update(this.eventId, input)
-          .catch((error: unknown) => this.reportSaveError(error));
+        this.eventService.update(this.eventId, input).catch((error: unknown) => this.reportSaveError(error));
         await this.notify.success('Změny byly uloženy.');
         await this.router.navigateByUrl(`/tabs/events/${this.eventId}`, { replaceUrl: true });
       }

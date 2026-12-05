@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { buildSpayd, formatIban, isValidIban, paymentStatus, spaydText, toIban } from './payment';
 
 describe('payment helpers', () => {

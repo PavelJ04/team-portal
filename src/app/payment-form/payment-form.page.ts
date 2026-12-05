@@ -12,7 +12,9 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
-import { PaymentInput, toIban } from '../models/payment';
+
+import type { PaymentInput } from '../models/payment';
+import { toIban } from '../models/payment';
 import { localDateIso } from '../models/team-event';
 import { NotifyService } from '../services/notify.service';
 import { PaymentService } from '../services/payment.service';
@@ -69,9 +71,7 @@ export class PaymentFormPage {
     }
 
     if (iban === null) {
-      this.errorMessage.set(
-        'Číslo účtu není platné. Zadejte ho ve tvaru 123456789/0800 nebo jako IBAN.',
-      );
+      this.errorMessage.set('Číslo účtu není platné. Zadejte ho ve tvaru 123456789/0800 nebo jako IBAN.');
       return;
     }
 

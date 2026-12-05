@@ -9,106 +9,81 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (!paymentService.initialized()) {
-    <div class="state-message">
-      <ion-spinner aria-hidden="true"></ion-spinner>
-      <p role="status">Načítám platbu…</p>
-    </div>
+  <div class="state-message">
+    <ion-spinner aria-hidden="true"></ion-spinner>
+    <p role="status">Načítám platbu…</p>
+  </div>
   } @else if (payment(); as current) {
-    <div class="detail">
-      <h1>{{ current.title }}</h1>
-      <p class="amount">{{ formatAmount(current.amount) }}</p>
+  <div class="detail">
+    <h1>{{ current.title }}</h1>
+    <p class="amount">{{ formatAmount(current.amount) }}</p>
 
-      @if (myStatus(); as status) {
-        @if (!playerService.isCoach()) {
-          <ion-badge [color]="statusColors[status]">{{ statusLabels[status] }}</ion-badge>
-        }
-      }
+    @if (myStatus(); as status) { @if (!playerService.isCoach()) {
+    <ion-badge [color]="statusColors[status]">{{ statusLabels[status] }}</ion-badge>
+    } }
 
-      <dl class="info">
-        <div>
-          <dt>Splatnost</dt>
-          <dd>{{ formatDueDate(current.dueDate) }}</dd>
-        </div>
-        <div>
-          <dt>Číslo účtu (IBAN)</dt>
-          <dd>{{ formatIban(current.iban) }}</dd>
-        </div>
-        @if (current.variableSymbol) {
-          <div>
-            <dt>Variabilní symbol</dt>
-            <dd>{{ current.variableSymbol }}</dd>
-          </div>
-        }
-        @if (!playerService.isCoach() && message()) {
-          <div>
-            <dt>Zpráva pro příjemce</dt>
-            <dd>{{ message() }}</dd>
-          </div>
-        }
-      </dl>
+    <dl class="info">
+      <div>
+        <dt>Splatnost</dt>
+        <dd>{{ formatDueDate(current.dueDate) }}</dd>
+      </div>
+      <div>
+        <dt>Číslo účtu (IBAN)</dt>
+        <dd>{{ formatIban(current.iban) }}</dd>
+      </div>
+      @if (current.variableSymbol) {
+      <div>
+        <dt>Variabilní symbol</dt>
+        <dd>{{ current.variableSymbol }}</dd>
+      </div>
+      } @if (!playerService.isCoach() && message()) {
+      <div>
+        <dt>Zpráva pro příjemce</dt>
+        <dd>{{ message() }}</dd>
+      </div>
+      }
+    </dl>
 
-      @if (current.note) {
-        <p class="note">{{ current.note }}</p>
-      }
-      @if (!playerService.isCoach() && myStatus() !== 'paid') {
-        <h2>QR platba</h2>
-        @if (qrCode(); as qr) {
-          <div class="qr">
-            <img
-              [src]="qr"
-              alt="QR kód pro zaplacení v bankovní aplikaci"
-              width="260"
-              height="260"
-            />
-          </div>
-          <p class="hint">
-            Otevřete bankovní aplikaci, zvolte platbu QR kódem a naskenujte ho. Údaje se vyplní
-            samy.
-          </p>
-        } @else if (qrError()) {
-          <p class="hint">QR kód se nepodařilo vytvořit. Zadejte platbu podle údajů výše.</p>
-        } @else {
-          <ion-spinner aria-hidden="true"></ion-spinner>
-        }
-        <p class="hint">Zaplacení potvrdí trenér, jakmile mu platba dorazí.</p>
-      }
-      @if (playerService.isCoach()) {
-        <ion-list>
-          <ion-list-header>
-            <ion-label>
-              Zaplatilo {{ paymentService.paidCount(current) }} z
-              {{ paymentService.payers().length }}
-            </ion-label>
-          </ion-list-header>
-          @for (player of paymentService.payers(); track player.uid) {
-            <ion-item>
-              <app-player-avatar
-                slot="start"
-                [name]="player.name"
-                [photo]="player.photo"
-                [size]="36"
-              ></app-player-avatar>
-              <ion-checkbox
-                justify="space-between"
-                [checked]="isPaid(player)"
-                (ionChange)="togglePaid(player, $event)"
-              >
-                {{ player.name }}
-              </ion-checkbox>
-            </ion-item>
-          } @empty {
-            <ion-item>
-              <ion-label>V týmu zatím nejsou žádní hráči.</ion-label>
-            </ion-item>
-          }
-        </ion-list>
-
-        <ion-button class="remove" color="danger" fill="outline" (click)="confirmRemove()">
-          Smazat platbu
-        </ion-button>
-      }
+    @if (current.note) {
+    <p class="note">{{ current.note }}</p>
+    } @if (!playerService.isCoach() && myStatus() !== 'paid') {
+    <h2>QR platba</h2>
+    @if (qrCode(); as qr) {
+    <div class="qr">
+      <img [src]="qr" alt="QR kód pro zaplacení v bankovní aplikaci" width="260" height="260" />
     </div>
+    <p class="hint">Otevřete bankovní aplikaci, zvolte platbu QR kódem a naskenujte ho. Údaje se vyplní samy.</p>
+    } @else if (qrError()) {
+    <p class="hint">QR kód se nepodařilo vytvořit. Zadejte platbu podle údajů výše.</p>
+    } @else {
+    <ion-spinner aria-hidden="true"></ion-spinner>
+    }
+    <p class="hint">Zaplacení potvrdí trenér, jakmile mu platba dorazí.</p>
+    } @if (playerService.isCoach()) {
+    <ion-list>
+      <ion-list-header>
+        <ion-label>
+          Zaplatilo {{ paymentService.paidCount(current) }} z {{ paymentService.payers().length }}
+        </ion-label>
+      </ion-list-header>
+      @for (player of paymentService.payers(); track player.uid) {
+      <ion-item>
+        <app-player-avatar slot="start" [name]="player.name" [photo]="player.photo" [size]="36"></app-player-avatar>
+        <ion-checkbox justify="space-between" [checked]="isPaid(player)" (ionChange)="togglePaid(player, $event)">
+          {{ player.name }}
+        </ion-checkbox>
+      </ion-item>
+      } @empty {
+      <ion-item>
+        <ion-label>V týmu zatím nejsou žádní hráči.</ion-label>
+      </ion-item>
+      }
+    </ion-list>
+
+    <ion-button class="remove" color="danger" fill="outline" (click)="confirmRemove()"> Smazat platbu </ion-button>
+    }
+  </div>
   } @else {
-    <p class="state-message">Platba nebyla nalezena. Možná ji trenér smazal.</p>
+  <p class="state-message">Platba nebyla nalezena. Možná ji trenér smazal.</p>
   }
 </ion-content>

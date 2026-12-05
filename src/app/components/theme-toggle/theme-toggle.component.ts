@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { IonButton, IonButtons, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { moonOutline, sunnyOutline } from 'ionicons/icons';
+
 import { SettingsService } from '../../services/settings.service';
 
 /** Tlačítko v horní liště pro přepnutí denního a nočního (tmavého) režimu. */

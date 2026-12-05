@@ -9,125 +9,106 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <div class="profile">
     @if (!playerService.initialized()) {
-      <div class="state-message">
-        <ion-spinner aria-hidden="true"></ion-spinner>
-        <p role="status">Načítám profil…</p>
-      </div>
+    <div class="state-message">
+      <ion-spinner aria-hidden="true"></ion-spinner>
+      <p role="status">Načítám profil…</p>
+    </div>
     } @else {
-      <div class="identity">
-        <app-player-avatar
-          [name]="playerService.me()?.name ?? name"
-          [photo]="playerService.me()?.photo"
-          [size]="96"
-        ></app-player-avatar>
+    <div class="identity">
+      <app-player-avatar
+        [name]="playerService.me()?.name ?? name"
+        [photo]="playerService.me()?.photo"
+        [size]="96"
+      ></app-player-avatar>
 
-        <div>
-          <h1>{{ playerService.me()?.name || 'Nový hráč' }}</h1>
-          @if (auth.user(); as user) {
-            <p class="account">
-              {{ user.email || user.uid }}
-              @if (playerService.me(); as me) {
-                · {{ roleLabels[me.role] }}
-              }
-            </p>
-          }
-          @if (playerService.me(); as me) {
-            <div class="photo-buttons">
-              <ion-button
-                size="small"
-                fill="outline"
-                [disabled]="photoBusy()"
-                (click)="changePhoto()"
-              >
-                <ion-icon slot="start" name="camera-outline" aria-hidden="true"></ion-icon>
-                {{ me.photo ? 'Změnit fotku' : 'Přidat fotku' }}
-              </ion-button>
-              @if (me.photo) {
-                <ion-button size="small" fill="clear" color="medium" (click)="removePhoto()">
-                  <ion-icon
-                    slot="icon-only"
-                    name="trash-outline"
-                    aria-label="Odebrat fotku"
-                  ></ion-icon>
-                </ion-button>
-              }
-            </div>
-          }
-        </div>
-      </div>
-
-      @if (playerService.me() === null) {
-        <p class="hint" role="status">
-          Ještě nemáte profil hráče. Vyplňte jméno a uložte ho, ať vás tým vidí na soupisce.
+      <div>
+        <h1>{{ playerService.me()?.name || 'Nový hráč' }}</h1>
+        @if (auth.user(); as user) {
+        <p class="account">
+          {{ user.email || user.uid }} @if (playerService.me(); as me) { · {{ roleLabels[me.role] }} }
         </p>
-      }
-
-      <h2>Moje údaje</h2>
-      <form #form="ngForm" (ngSubmit)="save(form)">
-        <ion-input
-          label="Jméno a příjmení"
-          labelPlacement="stacked"
-          type="text"
-          autocomplete="name"
-          name="name"
-          [maxlength]="60"
-          [(ngModel)]="name"
-          required
-        ></ion-input>
-
-        <ion-input
-          label="Číslo dresu (0–99)"
-          labelPlacement="stacked"
-          type="number"
-          inputmode="numeric"
-          min="0"
-          max="99"
-          name="jerseyNumber"
-          [(ngModel)]="jerseyNumber"
-        ></ion-input>
-
-        <ion-select
-          label="Pozice"
-          labelPlacement="stacked"
-          interface="popover"
-          placeholder="Nevybráno"
-          name="position"
-          [(ngModel)]="position"
-        >
-          <ion-select-option value="">Nevybráno</ion-select-option>
-          @for (option of positions; track option) {
-            <ion-select-option [value]="option">{{ option }}</ion-select-option>
+        } @if (playerService.me(); as me) {
+        <div class="photo-buttons">
+          <ion-button size="small" fill="outline" [disabled]="photoBusy()" (click)="changePhoto()">
+            <ion-icon slot="start" name="camera-outline" aria-hidden="true"></ion-icon>
+            {{ me.photo ? 'Změnit fotku' : 'Přidat fotku' }}
+          </ion-button>
+          @if (me.photo) {
+          <ion-button size="small" fill="clear" color="medium" (click)="removePhoto()">
+            <ion-icon slot="icon-only" name="trash-outline" aria-label="Odebrat fotku"></ion-icon>
+          </ion-button>
           }
-        </ion-select>
+        </div>
+        }
+      </div>
+    </div>
 
-        <ion-button type="submit" expand="block" [disabled]="form.invalid"
-          >Uložit profil</ion-button
-        >
-      </form>
+    @if (playerService.me() === null) {
+    <p class="hint" role="status">Ještě nemáte profil hráče. Vyplňte jméno a uložte ho, ať vás tým vidí na soupisce.</p>
+    }
 
-      <h2>Moje docházka</h2>
-      <dl class="stats">
-        <div>
-          <dt>Účast na proběhlých akcích</dt>
-          <dd>{{ stats().attended }} z {{ stats().pastTotal }}</dd>
-        </div>
-        <div>
-          <dt>Potvrzené nadcházející akce</dt>
-          <dd>{{ stats().confirmed }} z {{ stats().upcomingTotal }}</dd>
-        </div>
-        <div>
-          <dt>Čeká na moji odpověď</dt>
-          <dd>{{ stats().unanswered }}</dd>
-        </div>
-      </dl>
+    <h2>Moje údaje</h2>
+    <form #form="ngForm" (ngSubmit)="save(form)">
+      <ion-input
+        label="Jméno a příjmení"
+        labelPlacement="stacked"
+        type="text"
+        autocomplete="name"
+        name="name"
+        [maxlength]="60"
+        [(ngModel)]="name"
+        required
+      ></ion-input>
+
+      <ion-input
+        label="Číslo dresu (0–99)"
+        labelPlacement="stacked"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        max="99"
+        name="jerseyNumber"
+        [(ngModel)]="jerseyNumber"
+      ></ion-input>
+
+      <ion-select
+        label="Pozice"
+        labelPlacement="stacked"
+        interface="popover"
+        placeholder="Nevybráno"
+        name="position"
+        [(ngModel)]="position"
+      >
+        <ion-select-option value="">Nevybráno</ion-select-option>
+        @for (option of positions; track option) {
+        <ion-select-option [value]="option">{{ option }}</ion-select-option>
+        }
+      </ion-select>
+
+      <ion-button type="submit" expand="block" [disabled]="form.invalid">Uložit profil</ion-button>
+    </form>
+
+    <h2>Moje docházka</h2>
+    <dl class="stats">
+      <div>
+        <dt>Účast na proběhlých akcích</dt>
+        <dd>{{ stats().attended }} z {{ stats().pastTotal }}</dd>
+      </div>
+      <div>
+        <dt>Potvrzené nadcházející akce</dt>
+        <dd>{{ stats().confirmed }} z {{ stats().upcomingTotal }}</dd>
+      </div>
+      <div>
+        <dt>Čeká na moji odpověď</dt>
+        <dd>{{ stats().unanswered }}</dd>
+      </div>
+    </dl>
     }
 
     <h2>Nastavení</h2>
     <ion-list>
       <ion-item>
-        <ion-toggle [checked]="settings.darkMode()" (ionChange)="onDarkModeChange($event)">
-          Tmavý režim
-        </ion-toggle>
+        <ion-toggle [checked]="settings.darkMode()" (ionChange)="onDarkModeChange($event)"> Tmavý režim </ion-toggle>
       </ion-item>
       <ion-item>
         <ion-toggle [checked]="settings.reminders()" (ionChange)="onRemindersChange($event)">
@@ -136,8 +117,7 @@
       </ion-item>
     </ion-list>
     <ion-note class="toggle-note">
-      Notifikace přijde {{ reminderHours }} hodiny před každou akcí, na kterou jste potvrdil/a
-      účast.
+      Notifikace přijde {{ reminderHours }} hodiny před každou akcí, na kterou jste potvrdil/a účast.
     </ion-note>
 
     <ion-button

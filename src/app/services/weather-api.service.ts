@@ -1,5 +1,5 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, timeout } from 'rxjs';
 
 export interface WeatherForecast {
@@ -57,8 +57,7 @@ export class WeatherApiService {
           params: {
             latitude: place.latitude,
             longitude: place.longitude,
-            daily:
-              'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+            daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
             timezone: 'auto',
             start_date: date,
             end_date: date,

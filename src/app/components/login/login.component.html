@@ -68,13 +68,7 @@
         {{ registering() ? 'Vytvořit účet' : 'Přihlásit se' }}
       </ion-button>
 
-      <ion-button
-        type="button"
-        expand="block"
-        fill="clear"
-        [disabled]="busy()"
-        (click)="toggleMode()"
-      >
+      <ion-button type="button" expand="block" fill="clear" [disabled]="busy()" (click)="toggleMode()">
         {{ registering() ? 'Už mám účet' : 'Chci vytvořit účet' }}
       </ion-button>
     </form>

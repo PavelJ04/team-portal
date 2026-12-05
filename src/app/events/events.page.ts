@@ -21,22 +21,17 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, locationOutline } from 'ionicons/icons';
+
 import { AttendanceButtonsComponent } from '../components/attendance-buttons/attendance-buttons.component';
-import {
-  AttendanceStatus,
-  AttendanceSummary,
-  EVENT_TYPE_LABELS,
-  TeamEvent,
-  formatPlace,
-  summarize,
-} from '../models/team-event';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
+import type { AttendanceStatus, AttendanceSummary, TeamEvent } from '../models/team-event';
+import { EVENT_TYPE_LABELS, formatPlace, summarize } from '../models/team-event';
 import { EventDatePipe } from '../pipes/event-date.pipe';
 import { EventService } from '../services/event.service';
 import { FirebaseAuthService } from '../services/firebase-auth.service';
 import { NotifyService } from '../services/notify.service';
 import { PlayerService } from '../services/player.service';
-import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
-import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 type EventFilter = 'upcoming' | 'past';
 

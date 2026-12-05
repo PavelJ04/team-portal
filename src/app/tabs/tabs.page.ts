@@ -1,13 +1,7 @@
 import { Component, EnvironmentInjector, inject } from '@angular/core';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import {
-  calendarOutline,
-  homeOutline,
-  peopleOutline,
-  personCircleOutline,
-  walletOutline,
-} from 'ionicons/icons';
+import { calendarOutline, homeOutline, peopleOutline, personCircleOutline, walletOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',

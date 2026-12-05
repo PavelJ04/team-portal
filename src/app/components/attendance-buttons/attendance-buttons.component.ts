@@ -2,7 +2,9 @@ import { Component, input, output } from '@angular/core';
 import { IonButton, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline, closeCircleOutline, helpCircleOutline } from 'ionicons/icons';
-import { AttendanceStatus, STATUS_LABELS } from '../../models/team-event';
+
+import type { AttendanceStatus } from '../../models/team-event';
+import { STATUS_LABELS } from '../../models/team-event';
 
 interface AttendanceOption {
   value: AttendanceStatus;

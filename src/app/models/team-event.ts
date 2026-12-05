@@ -23,10 +23,7 @@ export interface TeamEvent {
 }
 
 /** Pole, která vyplňuje trenér ve formuláři akce. */
-export type TeamEventInput = Pick<
-  TeamEvent,
-  'type' | 'title' | 'place' | 'city' | 'startsAt' | 'note'
->;
+export type TeamEventInput = Pick<TeamEvent, 'type' | 'title' | 'place' | 'city' | 'startsAt' | 'note'>;
 
 export interface AttendanceSummary {
   yes: number;

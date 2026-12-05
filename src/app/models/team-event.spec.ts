@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+
+import type { TeamEvent } from './team-event';
 import {
-  TeamEvent,
   daysFromToday,
   formatPlace,
   fromLocalInputValue,

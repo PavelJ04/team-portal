@@ -1,7 +1,9 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { collection, doc, onSnapshot, setDoc, updateDoc } from 'firebase/firestore';
+
 import { firestore } from '../firebase.client';
-import { Player, PlayerProfileInput, PlayerRole } from '../models/player';
+import type { Player, PlayerProfileInput, PlayerRole } from '../models/player';
+
 import { FirebaseAuthService } from './firebase-auth.service';
 
 /** Soupiska týmu: kolekce `players/{uid}` sledovaná v reálném čase. */
@@ -13,18 +15,12 @@ export class PlayerService {
   private readonly errorState = signal('');
   private readonly owner = signal<string | null>(null);
 
-  readonly initialized = computed(
-    () => this.owner() === this.auth.userId() && this.initializedState(),
-  );
+  readonly initialized = computed(() => this.owner() === this.auth.userId() && this.initializedState());
   readonly players = computed(() => (this.initialized() ? this.playersState() : []));
-  readonly errorMessage = computed(() =>
-    this.owner() === this.auth.userId() ? this.errorState() : '',
-  );
+  readonly errorMessage = computed(() => (this.owner() === this.auth.userId() ? this.errorState() : ''));
 
   /** Profil přihlášeného uživatele; null, dokud ho nemá vytvořený. */
-  readonly me = computed(
-    () => this.players().find((player) => player.uid === this.auth.userId()) ?? null,
-  );
+  readonly me = computed(() => this.players().find((player) => player.uid === this.auth.userId()) ?? null);
   readonly isCoach = computed(() => this.me()?.role === 'coach');
 
   constructor() {
@@ -41,12 +37,7 @@ export class PlayerService {
     });
   }
 
-  async createProfile(
-    uid: string,
-    email: string,
-    profile: PlayerProfileInput,
-    role: PlayerRole,
-  ): Promise<void> {
+  async createProfile(uid: string, email: string, profile: PlayerProfileInput, role: PlayerRole): Promise<void> {
     const player: Player = {
       uid,
       email,

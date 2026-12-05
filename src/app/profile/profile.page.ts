@@ -19,7 +19,10 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { cameraOutline, trashOutline } from 'ionicons/icons';
+
 import { PlayerAvatarComponent } from '../components/player-avatar/player-avatar.component';
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 import { POSITIONS, ROLE_LABELS } from '../models/player';
 import { REMINDER_MINUTES_BEFORE } from '../models/reminder';
 import { EventService } from '../services/event.service';
@@ -29,8 +32,6 @@ import { PlayerService } from '../services/player.service';
 import { ProfilePhotoService } from '../services/profile-photo.service';
 import { ReminderService } from '../services/reminder.service';
 import { SettingsService } from '../services/settings.service';
-import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
-import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-profile',

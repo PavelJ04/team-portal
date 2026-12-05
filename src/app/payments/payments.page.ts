@@ -17,16 +17,12 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
-import {
-  PAYMENT_STATUS_COLORS,
-  PAYMENT_STATUS_LABELS,
-  formatAmount,
-  formatDueDate,
-} from '../models/payment';
-import { PaymentService } from '../services/payment.service';
-import { PlayerService } from '../services/player.service';
+
 import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
 import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
+import { PAYMENT_STATUS_COLORS, PAYMENT_STATUS_LABELS, formatAmount, formatDueDate } from '../models/payment';
+import { PaymentService } from '../services/payment.service';
+import { PlayerService } from '../services/player.service';
 
 /** Seznam plateb: hráč vidí své platby a jejich stav, trenér přehled, kolik hráčů zaplatilo. */
 @Component({

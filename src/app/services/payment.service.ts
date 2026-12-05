@@ -10,10 +10,13 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
+
 import { firestore } from '../firebase.client';
-import { Payment, PaymentInput, PaymentStatus, paymentStatus } from '../models/payment';
-import { Player } from '../models/player';
+import type { Payment, PaymentInput, PaymentStatus } from '../models/payment';
+import { paymentStatus } from '../models/payment';
+import type { Player } from '../models/player';
 import { localDateIso } from '../models/team-event';
+
 import { FirebaseAuthService } from './firebase-auth.service';
 import { PlayerService } from './player.service';
 
@@ -32,18 +35,12 @@ export class PaymentService {
   private readonly errorState = signal('');
   private readonly owner = signal<string | null>(null);
 
-  readonly initialized = computed(
-    () => this.owner() === this.auth.userId() && this.initializedState(),
-  );
+  readonly initialized = computed(() => this.owner() === this.auth.userId() && this.initializedState());
   readonly payments = computed(() => (this.initialized() ? this.paymentsState() : []));
-  readonly errorMessage = computed(() =>
-    this.owner() === this.auth.userId() ? this.errorState() : '',
-  );
+  readonly errorMessage = computed(() => (this.owner() === this.auth.userId() ? this.errorState() : ''));
 
   /** Hráči, kterým se platby předepisují (trenéři neplatí). */
-  readonly payers = computed<Player[]>(() =>
-    this.playerService.players().filter((player) => player.role === 'player'),
-  );
+  readonly payers = computed<Player[]>(() => this.playerService.players().filter((player) => player.role === 'player'));
 
   /** Platby přihlášeného hráče se stavem; trenér dostane prázdný seznam. */
   readonly mine = computed<MyPayment[]>(() => {
@@ -109,9 +106,7 @@ export class PaymentService {
   /** Trenér označí platbu hráče jako zaplacenou nebo to zruší. */
   async setPaid(paymentId: string, player: Player, paid: boolean): Promise<void> {
     await updateDoc(doc(firestore, 'payments', paymentId), {
-      [`paid.${player.uid}`]: paid
-        ? { name: player.name, paidAt: new Date().toISOString() }
-        : deleteField(),
+      [`paid.${player.uid}`]: paid ? { name: player.name, paidAt: new Date().toISOString() } : deleteField(),
     });
   }
 

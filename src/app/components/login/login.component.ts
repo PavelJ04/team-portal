@@ -1,15 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { FormsModule, type NgForm } from '@angular/forms';
+import { IonButton, IonCheckbox, IonContent, IonHeader, IonInput, IonTitle, IonToolbar } from '@ionic/angular';
 import { FirebaseError } from 'firebase/app';
-import {
-  IonButton,
-  IonCheckbox,
-  IonContent,
-  IonHeader,
-  IonInput,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/angular';
+
 import { environment } from '../../../environments/environment';
 import { FirebaseAuthService } from '../../services/firebase-auth.service';
 import { PlayerService } from '../../services/player.service';
@@ -19,16 +13,7 @@ import { SettingsService } from '../../services/settings.service';
   selector: 'app-login',
   templateUrl: 'login.component.html',
   styleUrls: ['login.component.scss'],
-  imports: [
-    FormsModule,
-    IonButton,
-    IonCheckbox,
-    IonContent,
-    IonHeader,
-    IonInput,
-    IonTitle,
-    IonToolbar,
-  ],
+  imports: [FormsModule, IonButton, IonCheckbox, IonContent, IonHeader, IonInput, IonTitle, IonToolbar],
   // Komponenta se zobrazuje místo směrovače, proto se má chovat jako celá stránka.
   host: { class: 'ion-page' },
 })

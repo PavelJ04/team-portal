@@ -18,18 +18,19 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 import { toDataURL } from 'qrcode';
+
 import { PlayerAvatarComponent } from '../components/player-avatar/player-avatar.component';
+import type { PaymentStatus } from '../models/payment';
 import {
   PAYMENT_STATUS_COLORS,
   PAYMENT_STATUS_LABELS,
-  PaymentStatus,
   buildSpayd,
   formatAmount,
   formatDueDate,
   formatIban,
   paymentStatus,
 } from '../models/payment';
-import { Player } from '../models/player';
+import type { Player } from '../models/player';
 import { localDateIso } from '../models/team-event';
 import { NotifyService } from '../services/notify.service';
 import { PaymentService } from '../services/payment.service';
@@ -75,16 +76,12 @@ export class PaymentDetailPage {
   readonly qrCode = signal<string | null>(null);
   readonly qrError = signal(false);
 
-  readonly payment = computed(
-    () => this.paymentService.payments().find((item) => item.id === this.paymentId) ?? null,
-  );
+  readonly payment = computed(() => this.paymentService.payments().find((item) => item.id === this.paymentId) ?? null);
 
   readonly myStatus = computed<PaymentStatus | null>(() => {
     const payment = this.payment();
     const me = this.playerService.me();
-    return payment === null || me === null
-      ? null
-      : paymentStatus(payment, me.uid, localDateIso(new Date()));
+    return payment === null || me === null ? null : paymentStatus(payment, me.uid, localDateIso(new Date()));
   });
 
   /** Zpráva pro příjemce, aby trenér poznal, kdo platil. */
@@ -100,12 +97,7 @@ export class PaymentDetailPage {
       const status = this.myStatus();
       const message = this.message();
 
-      if (
-        payment === null ||
-        status === null ||
-        status === 'paid' ||
-        this.playerService.isCoach()
-      ) {
+      if (payment === null || status === null || status === 'paid' || this.playerService.isCoach()) {
         this.qrCode.set(null);
         return;
       }
@@ -121,12 +113,10 @@ export class PaymentDetailPage {
 
   togglePaid(player: Player, event: CustomEvent): void {
     const detail = event.detail as { checked?: unknown };
-    this.paymentService
-      .setPaid(this.paymentId, player, detail.checked === true)
-      .catch((error: unknown) => {
-        console.error(error);
-        void this.notify.error('Změnu se nepodařilo uložit.');
-      });
+    this.paymentService.setPaid(this.paymentId, player, detail.checked === true).catch((error: unknown) => {
+      console.error(error);
+      void this.notify.error('Změnu se nepodařilo uložit.');
+    });
   }
 
   async confirmRemove(): Promise<void> {

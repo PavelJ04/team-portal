@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import type { Routes } from '@angular/router';
+
 import { TabsPage } from './tabs.page';
 
 export const routes: Routes = [
@@ -25,8 +26,7 @@ export const routes: Routes = [
       },
       {
         path: 'events/:id',
-        loadComponent: () =>
-          import('../event-detail/event-detail.page').then((m) => m.EventDetailPage),
+        loadComponent: () => import('../event-detail/event-detail.page').then((m) => m.EventDetailPage),
       },
       {
         path: 'events/:id/edit',
@@ -38,13 +38,11 @@ export const routes: Routes = [
       },
       {
         path: 'payments/new',
-        loadComponent: () =>
-          import('../payment-form/payment-form.page').then((m) => m.PaymentFormPage),
+        loadComponent: () => import('../payment-form/payment-form.page').then((m) => m.PaymentFormPage),
       },
       {
         path: 'payments/:id',
-        loadComponent: () =>
-          import('../payment-detail/payment-detail.page').then((m) => m.PaymentDetailPage),
+        loadComponent: () => import('../payment-detail/payment-detail.page').then((m) => m.PaymentDetailPage),
       },
       {
         path: 'team',

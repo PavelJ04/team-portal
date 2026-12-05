@@ -9,93 +9,70 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (!eventService.initialized()) {
-    <div class="state-message">
-      <ion-spinner aria-hidden="true"></ion-spinner>
-      <p role="status">Načítám akci…</p>
-    </div>
+  <div class="state-message">
+    <ion-spinner aria-hidden="true"></ion-spinner>
+    <p role="status">Načítám akci…</p>
+  </div>
   } @else if (event(); as current) {
-    <div class="detail">
-      <p class="type">{{ typeLabels[current.type] }}</p>
-      <h1>{{ current.title }}</h1>
-      <p class="when">{{ current.startsAt | eventDate }}</p>
-      <p>{{ placeLabel(current) }}</p>
+  <div class="detail">
+    <p class="type">{{ typeLabels[current.type] }}</p>
+    <h1>{{ current.title }}</h1>
+    <p class="when">{{ current.startsAt | eventDate }}</p>
+    <p>{{ placeLabel(current) }}</p>
 
-      @if (current.note) {
-        <p class="note">{{ current.note }}</p>
-      }
-      @switch (weatherState()) {
-        @case ('loading') {
-          <p class="weather" role="status">Načítám předpověď počasí…</p>
-        }
-        @case ('ready') {
-          @if (weather(); as forecast) {
-            <p class="weather">
-              Počasí ({{ forecast.place }}): {{ forecast.description }}, {{ forecast.tempMin }} až
-              {{ forecast.tempMax }} °C
-              @if (forecast.precipitation !== null) {
-                , srážky {{ forecast.precipitation }} %
-              }
-            </p>
-          }
-        }
-        @case ('too-far') {
-          <p class="weather">Předpověď počasí bude dostupná dva týdny před akcí.</p>
-        }
-        @case ('unavailable') {
-          <p class="weather">Pro místo „{{ current.city }}“ se nepodařilo najít předpověď.</p>
-        }
-        @case ('error') {
-          <p class="weather">Předpověď počasí se nepodařilo načíst.</p>
-        }
-      }
-      @if (upcoming()) {
-        <h2>Moje účast</h2>
-        <app-attendance-buttons
-          [status]="myStatus()"
-          (changed)="respond($event)"
-        ></app-attendance-buttons>
-      }
+    @if (current.note) {
+    <p class="note">{{ current.note }}</p>
+    } @switch (weatherState()) { @case ('loading') {
+    <p class="weather" role="status">Načítám předpověď počasí…</p>
+    } @case ('ready') { @if (weather(); as forecast) {
+    <p class="weather">
+      Počasí ({{ forecast.place }}): {{ forecast.description }}, {{ forecast.tempMin }} až {{ forecast.tempMax }} °C @if
+      (forecast.precipitation !== null) { , srážky {{ forecast.precipitation }} % }
+    </p>
+    } } @case ('too-far') {
+    <p class="weather">Předpověď počasí bude dostupná dva týdny před akcí.</p>
+    } @case ('unavailable') {
+    <p class="weather">Pro místo „{{ current.city }}“ se nepodařilo najít předpověď.</p>
+    } @case ('error') {
+    <p class="weather">Předpověď počasí se nepodařilo načíst.</p>
+    } } @if (upcoming()) {
+    <h2>Moje účast</h2>
+    <app-attendance-buttons [status]="myStatus()" (changed)="respond($event)"></app-attendance-buttons>
+    }
 
-      <h2>Docházka</h2>
-      <ion-list>
-        @for (group of groups(); track group.status) {
-          <ion-list-header>
-            <ion-label>{{ group.label }} ({{ group.names.length }})</ion-label>
-          </ion-list-header>
-          @for (name of group.names; track $index) {
-            <ion-item>
-              <ion-label>{{ name }}</ion-label>
-            </ion-item>
-          } @empty {
-            <ion-item>
-              <ion-note>Nikdo</ion-note>
-            </ion-item>
-          }
-        }
-        @if (unanswered().length > 0) {
-          <ion-list-header>
-            <ion-label>Bez odpovědi ({{ unanswered().length }})</ion-label>
-          </ion-list-header>
-          @for (name of unanswered(); track $index) {
-            <ion-item>
-              <ion-label>{{ name }}</ion-label>
-            </ion-item>
-          }
-        }
-      </ion-list>
+    <h2>Docházka</h2>
+    <ion-list>
+      @for (group of groups(); track group.status) {
+      <ion-list-header>
+        <ion-label>{{ group.label }} ({{ group.names.length }})</ion-label>
+      </ion-list-header>
+      @for (name of group.names; track $index) {
+      <ion-item>
+        <ion-label>{{ name }}</ion-label>
+      </ion-item>
+      } @empty {
+      <ion-item>
+        <ion-note>Nikdo</ion-note>
+      </ion-item>
+      } } @if (unanswered().length > 0) {
+      <ion-list-header>
+        <ion-label>Bez odpovědi ({{ unanswered().length }})</ion-label>
+      </ion-list-header>
+      @for (name of unanswered(); track $index) {
+      <ion-item>
+        <ion-label>{{ name }}</ion-label>
+      </ion-item>
+      } }
+    </ion-list>
 
-      @if (playerService.isCoach()) {
-        <div class="actions">
-          <ion-button fill="outline" [routerLink]="['/tabs/events', current.id, 'edit']">
-            Upravit akci
-          </ion-button>
-          <ion-button color="danger" fill="outline" (click)="confirmRemove()">
-            Smazat akci
-          </ion-button>
-        </div>
-      }
+    @if (playerService.isCoach()) {
+    <div class="actions">
+      <ion-button fill="outline" [routerLink]="['/tabs/events', current.id, 'edit']"> Upravit akci </ion-button>
+      <ion-button color="danger" fill="outline" (click)="confirmRemove()"> Smazat akci </ion-button>
     </div>
+    }
+  </div>
   } @else {
-    <p class="state-message">Akce nebyla nalezena. Možná ji trenér smazal.</p>
+  <p class="state-message">Akce nebyla nalezena. Možná ji trenér smazal.</p>
   }
 </ion-content>

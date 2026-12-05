@@ -6,6 +6,7 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
+
 import { firebaseAuth } from '../firebase.client';
 
 @Injectable({ providedIn: 'root' })

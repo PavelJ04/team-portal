@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { describeWeather } from './weather-api.service';
 
 describe('describeWeather', () => {

@@ -1,22 +1,10 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import {
-  collection,
-  deleteDoc,
-  doc,
-  onSnapshot,
-  orderBy,
-  query,
-  setDoc,
-  updateDoc,
-} from 'firebase/firestore';
+import { collection, deleteDoc, doc, onSnapshot, orderBy, query, setDoc, updateDoc } from 'firebase/firestore';
+
 import { firestore } from '../firebase.client';
-import {
-  AttendanceResponse,
-  AttendanceStatus,
-  TeamEvent,
-  TeamEventInput,
-  isUpcoming,
-} from '../models/team-event';
+import type { AttendanceResponse, AttendanceStatus, TeamEvent, TeamEventInput } from '../models/team-event';
+import { isUpcoming } from '../models/team-event';
+
 import { FirebaseAuthService } from './firebase-auth.service';
 import { PlayerService } from './player.service';
 
@@ -30,14 +18,10 @@ export class EventService {
   private readonly errorState = signal('');
   private readonly owner = signal<string | null>(null);
 
-  readonly initialized = computed(
-    () => this.owner() === this.auth.userId() && this.initializedState(),
-  );
+  readonly initialized = computed(() => this.owner() === this.auth.userId() && this.initializedState());
   /** Všechny akce seřazené od nejstarší. */
   readonly events = computed(() => (this.initialized() ? this.eventsState() : []));
-  readonly errorMessage = computed(() =>
-    this.owner() === this.auth.userId() ? this.errorState() : '',
-  );
+  readonly errorMessage = computed(() => (this.owner() === this.auth.userId() ? this.errorState() : ''));
 
   /** Nadcházející akce od nejbližší. */
   readonly upcoming = computed(() => this.events().filter((event) => isUpcoming(event)));

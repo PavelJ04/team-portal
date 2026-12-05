@@ -19,15 +19,12 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, checkmarkCircle, trashOutline } from 'ionicons/icons';
+
+import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 import { formatAmount } from '../models/payment';
-import {
-  POST_TYPE_LABELS,
-  Post,
-  PollResult,
-  myVote,
-  pollResults,
-  totalVotes,
-} from '../models/post';
+import type { Post, PollResult } from '../models/post';
+import { POST_TYPE_LABELS, myVote, pollResults, totalVotes } from '../models/post';
 import { STATUS_LABELS, formatEventDate } from '../models/team-event';
 import { EventService } from '../services/event.service';
 import { FirebaseAuthService } from '../services/firebase-auth.service';
@@ -35,8 +32,6 @@ import { NotifyService } from '../services/notify.service';
 import { PaymentService } from '../services/payment.service';
 import { PlayerService } from '../services/player.service';
 import { PostService } from '../services/post.service';
-import { TeamBadgeComponent } from '../components/team-badge/team-badge.component';
-import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 /** Úvodní přehled ve stylu KIS: nejbližší akce, platby, nevyřízené odpovědi a nástěnka týmu. */
 @Component({
@@ -90,25 +85,17 @@ export class OverviewPage {
   /** Počet nadcházejících akcí, na které uživatel ještě neodpověděl. */
   readonly unanswered = computed(() => {
     const uid = this.auth.userId();
-    return uid === null
-      ? 0
-      : this.eventService.upcoming().filter((event) => !(uid in event.responses)).length;
+    return uid === null ? 0 : this.eventService.upcoming().filter((event) => !(uid in event.responses)).length;
   });
 
   readonly myDebt = this.paymentService.myDebt;
-  readonly myUnpaidCount = computed(
-    () => this.paymentService.mine().filter((item) => item.status !== 'paid').length,
-  );
+  readonly myUnpaidCount = computed(() => this.paymentService.mine().filter((item) => item.status !== 'paid').length);
 
   /** Pro trenéra: kolik plateb hráčů zatím nebylo uhrazeno. */
   readonly openPayments = computed(() =>
     this.paymentService
       .payments()
-      .reduce(
-        (sum, payment) =>
-          sum + this.paymentService.payers().length - this.paymentService.paidCount(payment),
-        0,
-      ),
+      .reduce((sum, payment) => sum + this.paymentService.payers().length - this.paymentService.paidCount(payment), 0),
   );
 
   constructor() {

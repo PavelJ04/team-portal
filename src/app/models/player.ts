@@ -16,13 +16,7 @@ export interface Player {
 /** Údaje, které si hráč může sám upravit v profilu. */
 export type PlayerProfileInput = Pick<Player, 'name' | 'number' | 'position'>;
 
-export const POSITIONS: readonly string[] = [
-  'Brankář',
-  'Obránce',
-  'Záložník',
-  'Útočník',
-  'Univerzál',
-];
+export const POSITIONS: readonly string[] = ['Brankář', 'Obránce', 'Záložník', 'Útočník', 'Univerzál'];
 
 export const ROLE_LABELS: Record<PlayerRole, string> = {
   player: 'Hráč',

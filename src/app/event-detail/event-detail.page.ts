@@ -16,22 +16,17 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+
 import { AttendanceButtonsComponent } from '../components/attendance-buttons/attendance-buttons.component';
-import {
-  AttendanceStatus,
-  EVENT_TYPE_LABELS,
-  TeamEvent,
-  formatPlace,
-  daysFromToday,
-  isUpcoming,
-  localDateIso,
-} from '../models/team-event';
+import type { AttendanceStatus, TeamEvent } from '../models/team-event';
+import { EVENT_TYPE_LABELS, formatPlace, daysFromToday, isUpcoming, localDateIso } from '../models/team-event';
 import { EventDatePipe } from '../pipes/event-date.pipe';
 import { EventService } from '../services/event.service';
 import { FirebaseAuthService } from '../services/firebase-auth.service';
 import { NotifyService } from '../services/notify.service';
 import { PlayerService } from '../services/player.service';
-import { WeatherApiService, WeatherForecast } from '../services/weather-api.service';
+import type { WeatherForecast } from '../services/weather-api.service';
+import { WeatherApiService } from '../services/weather-api.service';
 
 interface ResponseGroup {
   status: AttendanceStatus;
@@ -85,9 +80,7 @@ export class EventDetailPage {
   /** Klíč posledního dotazu na počasí, aby se stejný dotaz neopakoval při každé změně akce. */
   private weatherKey = '';
 
-  readonly event = computed(
-    () => this.eventService.events().find((event) => event.id === this.eventId) ?? null,
-  );
+  readonly event = computed(() => this.eventService.events().find((event) => event.id === this.eventId) ?? null);
 
   readonly upcoming = computed(() => {
     const event = this.event();

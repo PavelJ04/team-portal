@@ -1,5 +1,7 @@
-import { Component, OnInit, effect, inject } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { IonApp, IonContent, IonRouterOutlet, IonSpinner, ToastController } from '@ionic/angular';
+
 import { LoginComponent } from './components/login/login.component';
 import { FirebaseAuthService } from './services/firebase-auth.service';
 import { NetworkService } from './services/network.service';
